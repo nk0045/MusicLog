@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicLog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <div>
+        <h1>MusicLog</h1>
+        <p>Track every song you rate.</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#discover">Discover</a>
+      <a href="#diary">Diary</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel auth-panel">
+      <div class="panel-head">
+        <h3>Account</h3>
+        <p id="auth-status">Not logged in</p>
+      </div>
+      <form id="auth-form" class="auth-form">
+        <input id="username-input" type="text" placeholder="Username (for register)" />
+        <input id="email-input" type="email" placeholder="Email" required />
+        <input id="password-input" type="password" placeholder="Password" required />
+        <div class="auth-actions">
+          <button type="button" id="register-btn">Register</button>
+          <button type="button" id="login-btn">Login</button>
+          <button type="button" id="logout-btn" class="ghost">Logout</button>
+        </div>
+      </form>
+      <p id="auth-message" class="auth-message"></p>
+    </section>
+
+    <section class="hero">
+      <h2>Your listening life, logged.</h2>
+      <p>Rate songs, build your diary, and relive your favorite listens.</p>
+    </section>
+
+    <section id="discover" class="panel">
+      <div class="panel-head">
+        <h3>Popular Right Now</h3>
+        <p>Give a rating to add songs to your diary.</p>
+      </div>
+      <div id="song-grid" class="song-grid"></div>
+    </section>
+
+    <section id="diary" class="panel">
+      <div class="panel-head">
+        <h3>Your Diary</h3>
+        <p id="diary-count">0 entries</p>
+      </div>
+      <div id="diary-list" class="diary-list"></div>
+    </section>
+  </main>
+
+  <template id="song-card-template">
+    <article class="song-card">
+      <div class="cover-wrap">
+        <img class="cover" alt="" />
+      </div>
+      <div class="song-info">
+        <h4 class="song-title"></h4>
+        <p class="song-meta"></p>
+      </div>
+      <div class="rating-row">
+        <label>
+          <span>Rate</span>
+          <select class="rating-select" aria-label="Rate this song">
+            <option value="">-</option>
+            <option value="0.5">0.5</option>
+            <option value="1">1</option>
+            <option value="1.5">1.5</option>
+            <option value="2">2</option>
+            <option value="2.5">2.5</option>
+            <option value="3">3</option>
+            <option value="3.5">3.5</option>
+            <option value="4">4</option>
+            <option value="4.5">4.5</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <template id="diary-item-template">
+    <article class="diary-item">
+      <img class="diary-cover" alt="" />
+      <div class="diary-content">
+        <h4 class="diary-title"></h4>
+        <p class="diary-meta"></p>
+        <p class="diary-log"></p>
+      </div>
+      <div class="diary-rating"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

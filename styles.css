@@ -1,0 +1,352 @@
+﻿:root {
+  --bg: #071410;
+  --bg-soft: #0f1f1a;
+  --panel: rgba(11, 28, 22, 0.9);
+  --line: rgba(145, 181, 162, 0.2);
+  --text: #f2f8f4;
+  --muted: #9eb5a7;
+  --accent: #38d39f;
+  --accent-strong: #1fbf88;
+  --warning: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #163528 0%, var(--bg) 45%) fixed;
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+  padding: 2rem 1rem 3rem;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+  z-index: -1;
+}
+
+.bg-shape-1 {
+  width: 260px;
+  height: 260px;
+  background: rgba(56, 211, 159, 0.16);
+  top: -70px;
+  left: -30px;
+}
+
+.bg-shape-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 209, 102, 0.1);
+  bottom: -80px;
+  right: -50px;
+}
+
+main,
+.topbar {
+  width: min(1100px, 95vw);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  height: 2.25rem;
+  width: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--accent), #64e7bc);
+  color: #052215;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+.brand h1 {
+  font-family: "Space Grotesk", sans-serif;
+  margin: 0;
+  line-height: 1.1;
+  font-size: 1.35rem;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.topnav {
+  display: flex;
+  gap: 1rem;
+}
+
+.topnav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.topnav a:hover {
+  color: var(--text);
+}
+
+.hero {
+  margin-bottom: 1.4rem;
+}
+
+.hero h2 {
+  margin: 0 0 0.4rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  margin-bottom: 1rem;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+}
+
+.panel-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.auth-form input,
+.auth-actions button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0f241d;
+  color: var(--text);
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+
+.auth-form input::placeholder {
+  color: #87a295;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.auth-actions button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #1fbf88, #2fce98);
+  color: #052215;
+  font-weight: 600;
+}
+
+.auth-actions .ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.auth-message {
+  min-height: 1.1rem;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+
+.song-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(4, 15, 11, 0.95);
+  transform: translateY(18px);
+  opacity: 0;
+  animation: reveal 520ms ease forwards;
+}
+
+.song-card:nth-child(2n) {
+  animation-delay: 80ms;
+}
+
+.song-card:nth-child(3n) {
+  animation-delay: 140ms;
+}
+
+.song-card.pulse {
+  box-shadow: 0 0 0 1px rgba(56, 211, 159, 0.45), 0 0 30px rgba(56, 211, 159, 0.15);
+}
+
+.cover-wrap {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-info {
+  padding: 0.7rem 0.7rem 0.35rem;
+}
+
+.song-title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.song-meta {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.rating-row {
+  padding: 0 0.7rem 0.8rem;
+}
+
+.rating-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.rating-select {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0f241d;
+  color: var(--text);
+  padding: 0.3rem 0.65rem;
+  min-width: 4.2rem;
+  text-align: center;
+}
+
+.diary-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.diary-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.6rem;
+  background: rgba(5, 19, 14, 0.95);
+}
+
+.diary-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.diary-content h4 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.diary-meta,
+.diary-log {
+  margin: 0.16rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.diary-rating {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--warning);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topnav {
+    gap: 0.8rem;
+  }
+
+  .diary-item {
+    grid-template-columns: 50px 1fr;
+  }
+
+  .diary-rating {
+    grid-column: 2 / -1;
+  }
+}
